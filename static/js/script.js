@@ -148,3 +148,57 @@ analyzeBtn.addEventListener("click", async () => {
 // ========================================
 
 console.log("BriefReady frontend initialized successfully.");
+
+// ========================================
+// 5. COPY & DOWNLOAD FINAL BRIEF
+// ========================================
+
+const finalBrief = document.getElementById("finalBrief");
+const copyBriefBtn = document.getElementById("copyBriefBtn");
+const downloadBriefBtn = document.getElementById("downloadBriefBtn");
+
+// Copy Brief
+copyBriefBtn.addEventListener("click", async () => {
+    const briefText = finalBrief.value.trim();
+
+    if (!briefText) {
+        alert("No brief available to copy yet.");
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(briefText);
+        copyBriefBtn.textContent = "Copied!";
+        setTimeout(() => {
+            copyBriefBtn.textContent = "Copy Brief";
+        }, 2000);
+    } catch (error) {
+        alert("Unable to copy. Please copy the text manually.");
+    }
+});
+
+// Download Brief
+downloadBriefBtn.addEventListener("click", () => {
+    const briefText = finalBrief.value.trim();
+
+    if (!briefText) {
+        alert("No brief available to download yet.");
+        return;
+    }
+
+    const blob = new Blob([briefText], {
+        type: "text/plain;charset=utf-8"
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "BriefReady_Project_Brief.txt";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+});

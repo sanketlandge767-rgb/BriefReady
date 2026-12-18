@@ -4,19 +4,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>BriefReady | Turn Ideas Into Clear Plans</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- NAVIGATION -->
     <header class="navbar">
         <div class="nav-container">
+
             <a href="/" class="logo">
                 <span class="logo-icon">B</span>
                 <span>BriefReady</span>
@@ -31,16 +35,21 @@
                 <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
                     🌙
                 </button>
-                <a href="#analyzer" class="nav-button">Get Started <span>→</span></a>
+
+                <a href="#analyzer" class="nav-button">
+                    Get Started →
+                </a>
             </div>
+
         </div>
     </header>
 
 
-    <!-- Hero Section -->
     <main>
 
+        <!-- HERO SECTION -->
         <section class="hero">
+
             <div class="hero-content">
 
                 <div class="hero-badge">
@@ -60,12 +69,15 @@
                 </p>
 
                 <div class="hero-actions">
+
                     <a href="#analyzer" class="primary-button">
-                        Create Your Brief <span>→</span>
+                        Create Your Brief →
                     </a>
+
                     <a href="#how-it-works" class="secondary-button">
                         Explore how it works
                     </a>
+
                 </div>
 
                 <div class="hero-trust">
@@ -76,14 +88,21 @@
 
             </div>
 
+
+            <!-- HERO PREVIEW -->
             <div class="hero-visual">
+
                 <div class="preview-card">
+
                     <div class="preview-header">
+
                         <div>
                             <span class="preview-label">PROJECT OVERVIEW</span>
                             <h3>Website Development</h3>
                         </div>
+
                         <span class="preview-icon">✦</span>
+
                     </div>
 
                     <div class="preview-line">
@@ -92,62 +111,93 @@
                     </div>
 
                     <div class="preview-item confirmed">
+
                         <span class="preview-indicator"></span>
+
                         <div>
                             <strong>Confirmed</strong>
                             <p>Build a business website</p>
                         </div>
+
                         <span class="preview-check">✓</span>
+
                     </div>
 
                     <div class="preview-item unclear">
+
                         <span class="preview-indicator"></span>
+
                         <div>
                             <strong>Needs clarification</strong>
                             <p>Make it modern and attractive</p>
                         </div>
+
                         <span class="preview-arrow">→</span>
+
                     </div>
 
                     <div class="preview-item missing">
+
                         <span class="preview-indicator"></span>
+
                         <div>
                             <strong>Missing information</strong>
                             <p>Budget and project deadline</p>
                         </div>
+
                         <span class="preview-plus">+</span>
+
                     </div>
 
                     <div class="preview-footer">
                         <span>✦</span> A clearer brief. A better start.
                     </div>
+
                 </div>
 
-                <div class="floating-tag">✦ Clarity starts here</div>
+                <div class="floating-tag">
+                    ✦ Clarity starts here
+                </div>
+
             </div>
+
         </section>
 
 
-        <!-- Analyzer Section -->
+        <!-- PROJECT ANALYZER -->
         <section class="analyzer-section" id="analyzer">
 
             <div class="section-heading">
+
                 <span class="section-tag">PROJECT ANALYZER</span>
+
                 <h2>Let's clarify your project.</h2>
-                <p>Paste your project request below. We'll help organize the requirements.</p>
+
+                <p>
+                    Paste your project request below.
+                    We'll help organize the requirements.
+                </p>
+
             </div>
+
 
             <div class="analyzer-card">
 
                 <div class="analyzer-card-header">
+
                     <div>
                         <h3>Project Request</h3>
                         <p>Start with your original project description.</p>
                     </div>
+
                     <span class="input-step">STEP 01</span>
+
                 </div>
 
-                <label for="projectText">Your project description</label>
+
+                <label for="projectText">
+                    Your project description
+                </label>
 
                 <textarea
                     id="projectText"
@@ -155,129 +205,485 @@
                     rows="7"
                 ></textarea>
 
+
                 <div class="input-footer">
+
                     <span>Be as descriptive as you can.</span>
+
                     <span id="charCount">0 characters</span>
+
                 </div>
+
 
                 <div id="error" class="error-message"></div>
 
+
                 <button id="analyzeBtn" class="analyze-button">
-                    Analyze My Requirements <span>→</span>
+                    Analyze My Requirements →
                 </button>
+
 
                 <div id="loading" class="loading-message" hidden>
                     Analyzing your project requirements...
                 </div>
 
             </div>
+
         </section>
 
 
-        <!-- Results Section -->
+        <!-- ANALYSIS RESULTS DASHBOARD -->
         <section class="results-section" id="results" hidden>
+
             <div class="section-heading">
+
                 <span class="section-tag">ANALYSIS REPORT</span>
+
                 <h2>Your project clarity report</h2>
-                <p>Review the requirements and identify what needs attention.</p>
+
+                <p>
+                    Review your requirements and identify what needs attention.
+                </p>
+
             </div>
 
-            <div id="resultsContent"></div>
+
+            <div id="resultsContent">
+
+                <!-- DASHBOARD HEADER -->
+                <div class="dashboard-header">
+
+                    <div>
+                        <span class="dashboard-label">PROJECT ANALYSIS</span>
+                        <h3>Requirements Overview</h3>
+                        <p>Your project analysis will appear here.</p>
+                    </div>
+
+                    <span class="dashboard-status">
+                        Awaiting analysis
+                    </span>
+
+                </div>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="summary-grid">
+
+                    <div class="summary-card confirmed-card">
+
+                        <div class="summary-card-top">
+                            <span class="summary-icon">✓</span>
+                            <span class="summary-category">CONFIRMED</span>
+                        </div>
+
+                        <h3 id="confirmedCount">--</h3>
+
+                        <p>Confirmed requirements</p>
+
+                    </div>
+
+
+                    <div class="summary-card unclear-card">
+
+                        <div class="summary-card-top">
+                            <span class="summary-icon">?</span>
+                            <span class="summary-category">UNCLEAR</span>
+                        </div>
+
+                        <h3 id="unclearCount">--</h3>
+
+                        <p>Needs clarification</p>
+
+                    </div>
+
+
+                    <div class="summary-card missing-card">
+
+                        <div class="summary-card-top">
+                            <span class="summary-icon">!</span>
+                            <span class="summary-category">MISSING</span>
+                        </div>
+
+                        <h3 id="missingCount">--</h3>
+
+                        <p>Missing information</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REQUIREMENT DETAILS -->
+                <div class="dashboard-grid">
+
+                    <div class="dashboard-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-icon green-icon">✓</span>
+                                <h3>Confirmed Requirements</h3>
+                            </div>
+
+                            <span class="panel-tag green-tag">CONFIRMED</span>
+                        </div>
+
+                        <div id="confirmedList" class="requirement-list">
+
+                            <div class="empty-state">
+                                <span>✓</span>
+                                <p>
+                                    Confirmed requirements will appear here
+                                    after analysis.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-icon yellow-icon">?</span>
+                                <h3>Unclear Requirements</h3>
+                            </div>
+
+                            <span class="panel-tag yellow-tag">UNCLEAR</span>
+                        </div>
+
+                        <div id="unclearList" class="requirement-list">
+
+                            <div class="empty-state">
+                                <span>?</span>
+                                <p>
+                                    Unclear requirements will appear here
+                                    after analysis.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="dashboard-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <span class="panel-icon red-icon">!</span>
+                                <h3>Missing Information</h3>
+                            </div>
+
+                            <span class="panel-tag red-tag">MISSING</span>
+                        </div>
+
+                        <div id="missingList" class="requirement-list">
+
+                            <div class="empty-state">
+                                <span>!</span>
+                                <p>
+                                    Missing information will appear here
+                                    after analysis.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CLARIFICATION QUESTIONS -->
+                <div class="dashboard-panel full-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="panel-icon purple-icon">?</span>
+                            <h3>Clarification Questions</h3>
+                        </div>
+
+                        <span class="panel-tag purple-tag">
+                            NEED ANSWERS
+                        </span>
+
+                    </div>
+
+                    <div id="questionsList" class="questions-list">
+
+                        <div class="empty-state">
+                            <span>💬</span>
+                            <p>
+                                Important clarification questions
+                                will appear here after analysis.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERABLES CHECKLIST -->
+                <div class="dashboard-panel full-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="panel-icon purple-icon">☑</span>
+                            <h3>Deliverables Checklist</h3>
+                        </div>
+
+                        <span class="panel-tag purple-tag">
+                            PROJECT TASKS
+                        </span>
+
+                    </div>
+
+                    <div id="deliverablesList" class="deliverables-list">
+
+                        <div class="empty-state">
+                            <span>📋</span>
+                            <p>
+                                Your project deliverables will appear here
+                                after analysis.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FINAL PROJECT BRIEF -->
+                <div class="dashboard-panel full-panel brief-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <span class="panel-icon purple-icon">📄</span>
+                            <h3>Final Project Brief</h3>
+                        </div>
+
+                        <span class="panel-tag purple-tag">
+                            EDITABLE BRIEF
+                        </span>
+
+                    </div>
+
+
+                    <textarea
+                        id="finalBrief"
+                        class="final-brief-textarea"
+                        rows="10"
+                        placeholder="Your structured project brief will appear here after analysis. You will be able to review and edit it."
+                    ></textarea>
+
+
+                    <div class="brief-actions">
+
+                        <button
+                            type="button"
+                            id="copyBriefBtn"
+                            class="secondary-button"
+                        >
+                            Copy Brief
+                        </button>
+
+                        <button
+                            type="button"
+                            id="downloadBriefBtn"
+                            class="primary-button"
+                        >
+                            Download Brief
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
 
 
-        <!-- How it works -->
+        <!-- HOW IT WORKS -->
         <section class="info-section" id="how-it-works">
+
             <div class="section-heading">
+
                 <span class="section-tag">SIMPLE WORKFLOW</span>
+
                 <h2>From confusion to clarity.</h2>
-                <p>Three simple steps to create a better project brief.</p>
+
+                <p>
+                    Three simple steps to create a better project brief.
+                </p>
+
             </div>
+
 
             <div class="steps-grid">
+
                 <div class="step-card">
+
                     <span class="step-number">01</span>
+
                     <div class="step-icon">📝</div>
+
                     <h3>Paste your request</h3>
-                    <p>Provide your original project idea or client requirement.</p>
+
+                    <p>
+                        Provide your original project idea
+                        or client requirement.
+                    </p>
+
                 </div>
 
+
                 <div class="step-card">
+
                     <span class="step-number">02</span>
+
                     <div class="step-icon">🔍</div>
+
                     <h3>Analyze requirements</h3>
-                    <p>Identify confirmed details, unclear statements and missing information.</p>
+
+                    <p>
+                        Identify confirmed details, unclear statements
+                        and missing information.
+                    </p>
+
                 </div>
 
+
                 <div class="step-card">
+
                     <span class="step-number">03</span>
+
                     <div class="step-icon">📋</div>
+
                     <h3>Build your brief</h3>
-                    <p>Review the findings and prepare a structured project brief.</p>
+
+                    <p>
+                        Review the findings and prepare
+                        a structured project brief.
+                    </p>
+
                 </div>
+
             </div>
+
         </section>
 
 
-        <!-- Features -->
+        <!-- FEATURES -->
         <section class="features-section" id="features">
+
             <div class="section-heading">
+
                 <span class="section-tag">WHY BRIEFREADY</span>
+
                 <h2>Plan with confidence.</h2>
+
             </div>
+
 
             <div class="features-grid">
+
                 <div class="feature-item">
+
                     <span>✓</span>
+
                     <div>
                         <h3>Requirement clarity</h3>
-                        <p>Separate confirmed details from unclear requirements.</p>
+                        <p>
+                            Separate confirmed details
+                            from unclear requirements.
+                        </p>
                     </div>
+
                 </div>
 
+
                 <div class="feature-item">
+
                     <span>?</span>
+
                     <div>
                         <h3>Smart questions</h3>
-                        <p>Highlight the questions that need answers before development.</p>
+                        <p>
+                            Highlight the questions that need
+                            answers before development.
+                        </p>
                     </div>
+
                 </div>
 
+
                 <div class="feature-item">
+
                     <span>☰</span>
+
                     <div>
                         <h3>Structured planning</h3>
-                        <p>Organize project information into a useful brief.</p>
+                        <p>
+                            Organize project information
+                            into a useful brief.
+                        </p>
                     </div>
+
                 </div>
 
+
                 <div class="feature-item">
+
                     <span>◎</span>
+
                     <div>
                         <h3>Human-reviewed results</h3>
-                        <p>Keep control of your requirements and final decisions.</p>
+                        <p>
+                            Keep control of your requirements
+                            and final decisions.
+                        </p>
                     </div>
+
                 </div>
+
             </div>
+
         </section>
 
     </main>
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
     <footer class="footer">
+
         <div class="footer-content">
+
             <a href="/" class="logo">
                 <span class="logo-icon">B</span>
                 <span>BriefReady</span>
             </a>
 
-            <p>Turn ideas into clarity. Build with confidence.</p>
-            <span class="copyright">© 2026 BriefReady · Team quantumX</span>
+            <p>
+                Turn ideas into clarity. Build with confidence.
+            </p>
+
+            <span class="copyright">
+                © 2026 BriefReady · Team quantumX
+            </span>
+
         </div>
+
     </footer>
 
 
+    <!-- JAVASCRIPT -->
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
