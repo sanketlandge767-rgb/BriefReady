@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BriefReady | Turn Ideas Into Clear Plans</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">B</span>
+                <span>BriefReady</span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#how-it-works">How it works</a>
+                <a href="#features">Features</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                    🌙
+                </button>
+                <a href="#analyzer" class="nav-button">Get Started <span>→</span></a>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+
+                <div class="hero-badge">
+                    <span class="status-dot"></span>
+                    Smarter project planning starts here
+                </div>
+
+                <h1>
+                    Turn vague ideas into
+                    <span class="gradient-text">clear project plans.</span>
+                </h1>
+
+                <p class="hero-description">
+                    BriefReady transforms unclear project requests into structured,
+                    actionable briefs. Understand what is confirmed, what needs
+                    clarification, and what is missing.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#analyzer" class="primary-button">
+                        Create Your Brief <span>→</span>
+                    </a>
+                    <a href="#how-it-works" class="secondary-button">
+                        Explore how it works
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <span>✓</span> Clear requirements
+                    <span>✓</span> Better planning
+                    <span>✓</span> Fewer assumptions
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+                <div class="preview-card">
+                    <div class="preview-header">
+                        <div>
+                            <span class="preview-label">PROJECT OVERVIEW</span>
+                            <h3>Website Development</h3>
+                        </div>
+                        <span class="preview-icon">✦</span>
+                    </div>
+
+                    <div class="preview-line">
+                        <span>Requirement status</span>
+                        <span class="preview-complete">Analysis preview</span>
+                    </div>
+
+                    <div class="preview-item confirmed">
+                        <span class="preview-indicator"></span>
+                        <div>
+                            <strong>Confirmed</strong>
+                            <p>Build a business website</p>
+                        </div>
+                        <span class="preview-check">✓</span>
+                    </div>
+
+                    <div class="preview-item unclear">
+                        <span class="preview-indicator"></span>
+                        <div>
+                            <strong>Needs clarification</strong>
+                            <p>Make it modern and attractive</p>
+                        </div>
+                        <span class="preview-arrow">→</span>
+                    </div>
+
+                    <div class="preview-item missing">
+                        <span class="preview-indicator"></span>
+                        <div>
+                            <strong>Missing information</strong>
+                            <p>Budget and project deadline</p>
+                        </div>
+                        <span class="preview-plus">+</span>
+                    </div>
+
+                    <div class="preview-footer">
+                        <span>✦</span> A clearer brief. A better start.
+                    </div>
+                </div>
+
+                <div class="floating-tag">✦ Clarity starts here</div>
+            </div>
+        </section>
+
+
+        <!-- Analyzer Section -->
+        <section class="analyzer-section" id="analyzer">
+
+            <div class="section-heading">
+                <span class="section-tag">PROJECT ANALYZER</span>
+                <h2>Let's clarify your project.</h2>
+                <p>Paste your project request below. We'll help organize the requirements.</p>
+            </div>
+
+            <div class="analyzer-card">
+
+                <div class="analyzer-card-header">
+                    <div>
+                        <h3>Project Request</h3>
+                        <p>Start with your original project description.</p>
+                    </div>
+                    <span class="input-step">STEP 01</span>
+                </div>
+
+                <label for="projectText">Your project description</label>
+
+                <textarea
+                    id="projectText"
+                    placeholder="Example: I need a modern website for my business. It should be attractive, user-friendly and completed as soon as possible..."
+                    rows="7"
+                ></textarea>
+
+                <div class="input-footer">
+                    <span>Be as descriptive as you can.</span>
+                    <span id="charCount">0 characters</span>
+                </div>
+
+                <div id="error" class="error-message"></div>
+
+                <button id="analyzeBtn" class="analyze-button">
+                    Analyze My Requirements <span>→</span>
+                </button>
+
+                <div id="loading" class="loading-message" hidden>
+                    Analyzing your project requirements...
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Results Section -->
+        <section class="results-section" id="results" hidden>
+            <div class="section-heading">
+                <span class="section-tag">ANALYSIS REPORT</span>
+                <h2>Your project clarity report</h2>
+                <p>Review the requirements and identify what needs attention.</p>
+            </div>
+
+            <div id="resultsContent"></div>
+        </section>
+
+
+        <!-- How it works -->
+        <section class="info-section" id="how-it-works">
+            <div class="section-heading">
+                <span class="section-tag">SIMPLE WORKFLOW</span>
+                <h2>From confusion to clarity.</h2>
+                <p>Three simple steps to create a better project brief.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <div class="step-icon">📝</div>
+                    <h3>Paste your request</h3>
+                    <p>Provide your original project idea or client requirement.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <div class="step-icon">🔍</div>
+                    <h3>Analyze requirements</h3>
+                    <p>Identify confirmed details, unclear statements and missing information.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <div class="step-icon">📋</div>
+                    <h3>Build your brief</h3>
+                    <p>Review the findings and prepare a structured project brief.</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Features -->
+        <section class="features-section" id="features">
+            <div class="section-heading">
+                <span class="section-tag">WHY BRIEFREADY</span>
+                <h2>Plan with confidence.</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span>✓</span>
+                    <div>
+                        <h3>Requirement clarity</h3>
+                        <p>Separate confirmed details from unclear requirements.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span>?</span>
+                    <div>
+                        <h3>Smart questions</h3>
+                        <p>Highlight the questions that need answers before development.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span>☰</span>
+                    <div>
+                        <h3>Structured planning</h3>
+                        <p>Organize project information into a useful brief.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <span>◎</span>
+                    <div>
+                        <h3>Human-reviewed results</h3>
+                        <p>Keep control of your requirements and final decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <a href="/" class="logo">
+                <span class="logo-icon">B</span>
+                <span>BriefReady</span>
+            </a>
+
+            <p>Turn ideas into clarity. Build with confidence.</p>
+            <span class="copyright">© 2026 BriefReady · Team quantumX</span>
+        </div>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
