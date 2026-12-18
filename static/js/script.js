@@ -150,7 +150,7 @@ analyzeBtn.addEventListener("click", async () => {
 console.log("BriefReady frontend initialized successfully.");
 
 // ========================================
-// 5. COPY & DOWNLOAD FINAL BRIEF
+// 6. COPY & DOWNLOAD FINAL BRIEF
 // ========================================
 
 const finalBrief = document.getElementById("finalBrief");
